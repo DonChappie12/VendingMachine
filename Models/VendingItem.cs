@@ -1,33 +1,27 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+namespace VendingMachine.Models;
 
-namespace VendingMachine.Models
+public class VendingItem
 {
-    public class VendingItem
+    public string ProductName;
+    public int Price;
+    public int StockAmount;
+    public VendingItem(string ProductName, int Price, int StockAmount)
     {
-        public string ProductName;
-        public int Price;
-        public int StockAmount;
-        public VendingItem(string ProductName, int Price, int StockAmount)
-        {
-            this.ProductName = ProductName;
-            this.Price = Price;
-            this.StockAmount = StockAmount;
-        }
+        this.ProductName = ProductName;
+        this.Price = Price;
+        this.StockAmount = StockAmount;
+    }
 
-        public bool RemoveItem()
+    public bool RemoveItem()
+    {
+        if(this.StockAmount>0)
         {
-            if(this.StockAmount>0)
-            {
-                this.StockAmount--;
-                Console.WriteLine($"{this.ProductName} remaining {this.StockAmount}");
-                return true;
-            } else {
-                Console.WriteLine("We apologize we are out of stock of this item");
-                return false;
-            }
+            this.StockAmount--;
+            Console.WriteLine($"{this.ProductName} remaining {this.StockAmount}");
+            return true;
+        } else {
+            Console.WriteLine("We apologize we are out of stock of this item");
+            return false;
         }
     }
 }
