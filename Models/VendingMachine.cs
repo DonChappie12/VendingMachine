@@ -1,9 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Threading.Tasks;
-
 namespace VendingMachine.Models
 {
     public class VendingMachine
@@ -46,7 +40,7 @@ namespace VendingMachine.Models
 
             Console.Clear();
             Console.WriteLine("Adding money to the Machine");
-            Task.Delay(1500).Wait();
+            Task.Delay(2000).Wait();
 
             DepositedAmount += money.AddMoney(amount);
             Console.WriteLine($"You have ${ConvertToString(DepositedAmount)} remaining");
